@@ -1067,7 +1067,7 @@
                     return;
                 }
 
-                if (!SITE_CONFIG.web3formsAccessKey || SITE_CONFIG.web3formsAccessKey === 'eafe77fe-1082-4a9a-96d7-abe82e0df863') {
+               if (!SITE_CONFIG.web3formsAccessKey || SITE_CONFIG.web3formsAccessKey === 'PEGA_ACA_TU_ACCESS_KEY') {
                     showStatus('Falta configurar tu Access Key de Web3Forms en SITE_CONFIG (app.js).', 'error');
                     return;
                 }
