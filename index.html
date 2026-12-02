@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="fuchsia">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio profesional de Liliana Pistan — Desarrolladora Full Stack con enfoque en Backend, Python, PHP, MySQL, POO y APIs REST.">
+    <title>Liliana Pistan | Desarrolladora Full Stack · Enfoque Backend</title>
+
+    <!-- Tipografías: Inter (UI) y JetBrains Mono (código y endpoints) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Estilos CSS puros y JavaScript modular -->
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <!-- Enlace de salto accesible -->
+    <a href="#inicio" class="skip-link">
+        Saltar al contenido principal
+    </a>
+
+    <!-- ================= 1. NAVBAR FIJA ================= -->
+    <header class="site-header glass-nav">
+        <nav class="container nav-inner" aria-label="Navegación principal">
+            <!-- Monograma / Tag de código -->
+            <a href="#inicio" class="brand-link">
+                <span class="brand-badge" aria-hidden="true">&lt;/&gt;</span>
+                <span class="brand-name">
+                    liliana<span class="text-accent">.dev</span>
+                </span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <ul class="nav-links">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#stack" class="nav-link">Stack</a></li>
+                <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                <li><a href="#seguridad" class="nav-link">Seguridad</a></li>
+                <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+            </ul>
+
+            <!-- Selector Fucsia / Verde + Botón Menú Móvil -->
+            <div class="nav-controls">
+                <div class="theme-switcher" role="group" aria-label="Selector de color de acento">
+                    <button type="button" data-set-theme="fuchsia" aria-pressed="true" title="Tema Fucsia" class="theme-btn is-active">
+                        <span class="theme-dot theme-dot-fuchsia" aria-hidden="true"></span>
+                        <span class="theme-label">Fucsia</span>
+                    </button>
+                    <button type="button" data-set-theme="green" aria-pressed="false" title="Tema Verde" class="theme-btn">
+                        <span class="theme-dot theme-dot-green" aria-hidden="true"></span>
+                        <span class="theme-label">Verde</span>
+                    </button>
+                </div>
+
+                <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg id="icon-open" class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="icon-close" class="icon-md is-hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="mobile-menu is-hidden">
+            <ul class="mobile-nav-list">
+                <li><a href="#inicio" class="mobile-link">Inicio</a></li>
+                <li><a href="#stack" class="mobile-link">Stack</a></li>
+                <li><a href="#proyectos" class="mobile-link">Proyectos</a></li>
+                <li><a href="#seguridad" class="mobile-link">Seguridad</a></li>
+                <li><a href="#contacto" class="mobile-link mobile-link-cta">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
+    <main class="main-content">
+
+        <!-- ================= 2. HERO ================= -->
+        <section id="inicio" class="container hero-section">
+            <div class="hero-grid">
+                <!-- Columna izquierda -->
+                <div class="hero-left" data-reveal>
+                    <div class="status-badge">
+                        <span class="status-dot-pulse" aria-hidden="true"></span>
+                        <span>Disponible para oportunidades Backend / Full Stack</span>
+                    </div>
+
+                    <div class="hero-copy">
+                        <p class="eyebrow">Desarrolladora Full Stack · Enfoque Backend</p>
+                        <h1 class="hero-title">
+                            Hola, soy <span data-site-name class="text-accent">Liliana Pistan</span>
+                        </h1>
+                        <p class="hero-desc">
+                            Diseño y desarrollo aplicaciones web con foco en la lógica de servidor, APIs REST limpias y bases de datos relacionales en <strong>MySQL y SQLite</strong>. Aplico <strong>Programación Orientada a Objetos (POO)</strong> y buenas prácticas de seguridad para construir sistemas mantenibles.
+                        </p>
+                    </div>
+
+                    <div class="cta-group">
+                        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                        <a data-site-github href="https://github.com/LilianaPistan" target="_blank" rel="noopener noreferrer" class="btn btn-card">
+                            <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a data-site-linkedin href="https://www.linkedin.com/in/liliana-pistan89" target="_blank" rel="noopener noreferrer" class="btn btn-card">
+                            LinkedIn
+                        </a>
+                        <a href="#contacto" class="btn btn-elevated">Contactar</a>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Tarjeta de Foto + JSON Snippet -->
+                <div class="hero-right" data-reveal>
+                    <div class="profile-frame">
+                        <div class="profile-avatar">
+                            <img src="lilianaperfilfoto.jpg" alt="Foto de perfil de Liliana Pistan" class="profile-media">
+                        </div>
+                        <div class="profile-info">
+                            <span class="pill pill-accent-sm">Backend &amp; POO</span>
+                            <h2 data-site-name class="profile-name">Liliana Pistan</h2>
+                            <p class="profile-bio">
+                                Arquitectura limpia, APIs REST seguras y bases de datos relacionales.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="code-card">
+                        <div class="code-card-header">
+                            <span>developer.profile.json</span>
+                            <span class="text-accent">UTF-8</span>
+                        </div>
+                        <pre class="code-card-body"><code>{
+  <span class="code-key">"role"</span>: <span class="code-val">"Desarrolladora Full Stack"</span>,
+  <span class="code-key">"focus"</span>: <span class="code-val">"Backend, APIs REST &amp; SQL"</span>,
+  <span class="code-key">"core"</span>: [<span class="code-val">"Python"</span>, <span class="code-val">"PHP"</span>, <span class="code-val">"MySQL"</span>, <span class="code-val">"POO"</span>]
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. STACK TÉCNICO ================= -->
+        <section id="stack" class="container section-block">
+            <div class="section-header" data-reveal>
+                <p class="eyebrow">Tecnologías por Rol</p>
+                <h2 class="section-title">Stack Técnico</h2>
+                <p class="section-subtitle">
+                    Organizado por responsabilidad técnica, destacando mi foco en el servidor y la persistencia de datos.
+                </p>
+            </div>
+
+            <div class="stack-grid">
+                <article class="info-card" data-reveal>
+                    <div class="card-top">
+                        <h3 class="card-title">Backend &amp; Arquitectura</h3>
+                        <span class="pill pill-accent">Core</span>
+                    </div>
+                    <p class="card-desc">
+                        Desarrollo de lógica de negocio modular, clases reutilizables y endpoints REST estructurados.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python (Flask / FastAPI)</span>
+                        <span class="tag-chip">PHP</span>
+                        <span class="tag-chip">POO</span>
+                        <span class="tag-chip">APIs REST</span>
+                        <span class="tag-chip">Postman / Bruno</span>
+                    </div>
+                </article>
+
+                <article class="info-card" data-reveal>
+                    <div class="card-top">
+                        <h3 class="card-title">Bases de Datos</h3>
+                        <span class="pill pill-accent">Persistencia</span>
+                    </div>
+                    <p class="card-desc">
+                        Modelado relacional normalizado, integridad referencial y operaciones seguras sobre los datos.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag-chip">MySQL</span>
+                        <span class="tag-chip">SQLite</span>
+                        <span class="tag-chip">Oracle Database</span>
+                        <span class="tag-chip">Firebase</span>
+                        <span class="tag-chip">SQL / CRUD</span>
+                    </div>
+                </article>
+
+                <article class="info-card" data-reveal>
+                    <div class="card-top">
+                        <h3 class="card-title">Frontend</h3>
+                        <span class="pill pill-muted">Interfaz</span>
+                    </div>
+                    <p class="card-desc">
+                        Maquetación semántica, diseño responsivo y consumo asíncrono de APIs desde el navegador.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag-chip">HTML5</span>
+                        <span class="tag-chip">CSS3</span>
+                        <span class="tag-chip">Bootstrap 5 / Tailwind</span>
+                        <span class="tag-chip">JavaScript (ES6+)</span>
+                    </div>
+                </article>
+
+                <article class="info-card" data-reveal>
+                    <div class="card-top">
+                        <h3 class="card-title">Datos, Cloud &amp; Móvil</h3>
+                        <span class="pill pill-muted">Complementarias</span>
+                    </div>
+                    <p class="card-desc">
+                        Análisis de datos, nube, herramientas de infraestructura y desarrollo móvil/escritorio.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Pandas / NumPy / Power BI</span>
+                        <span class="tag-chip">Oracle Cloud (OCI)</span>
+                        <span class="tag-chip">Git / GitHub / Docker / Linux</span>
+                        <span class="tag-chip">Java (Android)</span>
+                        <span class="tag-chip">C#</span>
+                        <span class="tag-chip">SAP MM</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= 4. PROYECTOS DESTACADOS (CARRUSEL + DEMOS) ================= -->
+        <section id="proyectos" class="container section-block">
+            <div class="projects-header" data-reveal>
+                <div>
+                    <p class="eyebrow">Carrusel Interactivo &amp; Demos</p>
+                    <h2 class="section-title">Proyectos Destacados</h2>
+                    <p class="section-subtitle">
+                        Cada proyecto incluye su diagrama de arquitectura, endpoints principales y una <strong>demo interactiva</strong> con consola HTTP/JSON en tiempo real.
+                    </p>
+                </div>
+
+                <div class="counter-wrap">
+                    <span id="carousel-counter" class="carousel-counter" aria-live="polite">
+                        01 / 04
+                    </span>
+                </div>
+            </div>
+
+            <!-- Filtros por categoría -->
+            <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría" data-reveal></div>
+
+            <!-- Carrusel -->
+            <div id="carousel-region" class="carousel-region" role="region" aria-roledescription="carrusel" aria-label="Carrusel de proyectos destacados" tabindex="0" data-reveal>
+                <div class="carousel-viewport">
+                    <div id="carousel-track" class="carousel-track"></div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button id="carousel-prev" type="button" aria-label="Proyecto anterior" class="carousel-nav-btn">
+                        <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        <span class="nav-btn-label">Anterior</span>
+                    </button>
+
+                    <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Seleccionar proyecto"></div>
+
+                    <button id="carousel-next" type="button" aria-label="Proyecto siguiente" class="carousel-nav-btn">
+                        <span class="nav-btn-label">Siguiente</span>
+                        <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p class="carousel-hint">
+                    Navegá con las flechas (&larr; / &rarr;) o deslizando en móvil.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= 5. SEGURIDAD & BUENAS PRÁCTICAS BACKEND ================= -->
+        <section id="seguridad" class="container section-block">
+            <div class="section-header" data-reveal>
+                <p class="eyebrow">Backend</p>
+                <h2 class="section-title">Seguridad &amp; Buenas Prácticas</h2>
+                <p class="section-subtitle">
+                    Estándares que aplico en el desarrollo diario para proteger los datos y mantener el código escalable.
+                </p>
+            </div>
+
+            <div class="security-grid">
+                <article class="security-card" data-reveal>
+                    <h3>POO &amp; Arquitectura Modular</h3>
+                    <p>Separación clara entre modelos, controladores y acceso a datos para facilitar mantenimiento y pruebas.</p>
+                </article>
+
+                <article class="security-card" data-reveal>
+                    <h3>Prevención de Inyección SQL</h3>
+                    <p>Uso estricto de consultas parametrizadas y sentencias preparadas en SQL sin concatenar entradas de usuario.</p>
+                </article>
+
+                <article class="security-card" data-reveal>
+                    <h3>Validación &amp; Sanitización</h3>
+                    <p>Verificación de tipos, formatos y longitudes en servidor y cliente, evitando XSS y datos malformados.</p>
+                </article>
+
+                <article class="security-card" data-reveal>
+                    <h3>Sesiones &amp; Endpoints Seguros</h3>
+                    <p>Respuestas HTTP semánticas, autenticación 2FA, control de errores sin exponer trazas internas y protección anti-spam.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= 6. CONTACTO SEGURO ================= -->
+        <section id="contacto" class="container-narrow section-block">
+            <div class="contact-header" data-reveal>
+                <p class="eyebrow">Hablemos</p>
+                <h2 class="section-title">Contacto</h2>
+                <p class="section-subtitle">
+                    Podés escribirme directamente por mis redes o dejarme un mensaje mediante el formulario.
+                </p>
+
+                <div class="contact-links">
+                    <a data-site-github href="https://github.com/LilianaPistan" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        GitHub &nearr;
+                    </a>
+                    <a data-site-linkedin href="https://www.linkedin.com/in/liliana-pistan89" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        LinkedIn &nearr;
+                    </a>
+                    <a data-site-email href="mailto:lilipistan27@gmail.com" class="contact-pill contact-pill-accent">
+                        lilipistan27@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-card" data-reveal>
+                <form id="contact-form" novalidate class="contact-form">
+                    <!-- Campo Honeypot anti-bots -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website-hp">No completar este campo</label>
+                        <input type="text" id="website-hp" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" required maxlength="80" autocomplete="name" placeholder="Ej. Sofía Martínez" class="form-input">
+                        </div>
+
+                        <div>
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" placeholder="sofia@empresa.com" class="form-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="mensaje" class="form-label">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" required maxlength="1000" placeholder="Contame sobre el proyecto o la oportunidad laboral..." class="form-input form-textarea"></textarea>
+                    </div>
+
+                    <div id="form-status" role="status" aria-live="polite" class="form-status is-hidden"></div>
+
+                    <div class="form-footer">
+                        <p class="form-security-note">
+                            Protegido con Honeypot, validación Regex, sanitización y rate-limit.
+                        </p>
+                        <button id="submit-btn" type="submit" class="btn btn-primary btn-submit">
+                            Enviar mensaje
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>
+                &copy; <span id="current-year"></span> <span data-site-name class="footer-name">Liliana Pistan</span> · Desarrolladora Full Stack (Backend).
+            </p>
+            <div class="footer-links">
+                <a data-site-github href="https://github.com/LilianaPistan" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a data-site-linkedin href="https://www.linkedin.com/in/liliana-pistan89" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#inicio">Arriba &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL UNIFICADO (DEMO INTERACTIVA + ARQUITECTURA) ================= -->
+    <div id="project-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-heading">
+                    <span id="modal-badge" class="modal-badge"></span>
+                    <h3 id="modal-title" class="modal-title"></h3>
+                </div>
+
+                <div class="modal-header-actions">
+                    <div class="modal-tabs" role="tablist" aria-label="Modo de vista del proyecto">
+                        <button id="tab-demo" type="button" role="tab" aria-selected="true" class="modal-tab-btn is-active">
+                            Demo Interactiva
+                        </button>
+                        <button id="tab-arch" type="button" role="tab" aria-selected="false" class="modal-tab-btn">
+                            Arquitectura y Seguridad
+                        </button>
+                    </div>
+
+                    <button id="modal-close-btn" type="button" aria-label="Cerrar modal" class="modal-close-btn">
+                        <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel: Demo Interactiva -->
+            <div id="panel-demo" class="modal-demo-grid">
+                <div id="demo-ui-panel" class="demo-ui-panel"></div>
+
+                <div class="demo-console-panel">
+                    <div class="demo-console-header">
+                        <span class="demo-console-title">Consola HTTP / JSON</span>
+                        <span id="demo-http-status" class="demo-http-badge">200 OK</span>
+                    </div>
+                    <div class="demo-console-box">
+                        <pre id="demo-json-output" class="demo-json-output"></pre>
+                    </div>
+                    <div class="demo-console-footer">
+                        <span class="demo-sim-note">Simulador interactivo local</span>
+                        <a id="modal-external-demo" href="https://github.com/LilianaPistan" target="_blank" rel="noopener noreferrer" class="demo-external-link is-hidden">
+                            Abrir Demo Externa &nearr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel: Arquitectura y Seguridad -->
+            <div id="panel-arch" class="modal-arch-panel is-hidden"></div>
+        </div>
+    </div>
+
+</body>
+</html>
