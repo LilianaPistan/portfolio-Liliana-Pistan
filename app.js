@@ -1,16 +1,16 @@
 (() => {
     'use strict';
 
-    /* =========================================================================
-     * CONFIGURACIÓN CENTRALIZADA — PEGÁ TU ACCESS KEY DE WEB3FORMS AQUÍ
-     * ========================================================================= */
-    const SITE_CONFIG = Object.freeze({
+    /* ====================================================================
+     * CONFIGURACIÓN CENTRALIZADA
+     * =============================================================== */
+   const SITE_CONFIG = Object.freeze({
         name: 'Liliana Pistan',
         role: 'Desarrolladora Full Stack · Enfoque Backend',
         githubUrl: 'https://github.com/LilianaPistan',
         linkedinUrl: 'https://www.linkedin.com/in/liliana-pistan89',
         email: 'lilipistan27@gmail.com',
-        web3formsAccessKey: 'PEGA_ACA_TU_ACCESS_KEY'
+        web3formsAccessKey: 'eafe77fe-1082-4a9a-96d7-abe82e0df863'
     });
 
     const CATEGORIES = Object.freeze([
@@ -20,9 +20,9 @@
         { id: 'android-java', label: 'Android / Java' }
     ]);
 
-    /* =========================================================================
-     * PROYECTOS DESTACADOS (4 PROYECTOS ACTUALIZADOS)
-     * ========================================================================= */
+    /* ==========================================================
+     * PROYECTOS DESTACADOS
+     * ===================================================== */
     const PROJECTS = Object.freeze([
         {
             id: 'petroleo',
@@ -154,9 +154,9 @@
         }
     ]);
 
-    /* =========================================================
-     * UTILIDADES DOM SEGURAS (CERO innerHTML)
-     * ========================================================= */
+    /* ==================================================
+     * UTILIDADES DOM SEGURAS
+     * ============================================= */
     function el(tag, className, textContent) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -253,9 +253,9 @@
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     }
 
-    /* =========================================================
+    /* ===================================
      * MÓDULO 1: ThemeModule (FUCSIA / VERDE + MENÚ MÓVIL)
-     * ========================================================= */
+     * ============================= */
     const ThemeModule = (() => {
         const VALID_THEMES = new Set(['fuchsia', 'green']);
         const STORAGE_KEY = 'liliana_portfolio_theme';
@@ -329,9 +329,9 @@
         return { init };
     })();
 
-    /* =========================================================
+    /* ===================================
      * MÓDULO 2: RevealModule (SCROLL-REVEAL SEGURO)
-     * ========================================================= */
+     * ======================= */
     const RevealModule = (() => {
         function init() {
             const targets = document.querySelectorAll('[data-reveal]');
@@ -364,9 +364,9 @@
         return { init };
     })();
 
-    /* =========================================================
+    /* ===========================
      * MÓDULO 3: DemoModalModule (DEMO INTERACTIVA + ARQUITECTURA)
-     * ========================================================= */
+     * ======================= */
     const DemoModalModule = (() => {
         const modal = document.getElementById('project-modal');
         const closeBtn = document.getElementById('modal-close-btn');
@@ -830,9 +830,9 @@
         return { init, open };
     })();
 
-    /* =========================================================
+    /* ===========================
      * MÓDULO 4: CarouselModule (FILTROS + TECLADO + SWIPE)
-     * ========================================================= */
+     * ============================== */
     const CarouselModule = (() => {
         const filtersEl = document.getElementById('project-filters');
         const trackEl = document.getElementById('carousel-track');
@@ -1005,9 +1005,9 @@
         return { init };
     })();
 
-    /* =========================================================
+    /* ===========================================
      * MÓDULO 5: FormSecurityModule (WEB3FORMS + HONEYPOT + REGEX)
-     * ========================================================= */
+     * ========================================= */
     const FormSecurityModule = (() => {
         const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
         const NAME_REGEX = /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s'-]{2,80}$/;
@@ -1118,9 +1118,9 @@
         return { init };
     })();
 
-    /* =========================================================
+    /* ==========================
      * INICIALIZACIÓN
-     * ========================================================= */
+     * ======================== */
     document.addEventListener('DOMContentLoaded', () => {
         hydrateSiteConfig();
         ThemeModule.init();
