@@ -2,7 +2,7 @@
 
 Portafolio web desarrollado con enfoque en **Backend, APIs REST, bases de datos relacionales y buenas prácticas de seguridad**, desplegado en GitHub Pages.
 
-- **Sitio en vivo:** [lilianapistan.github.io/portafolio-Liliana-Pistan](https://lilianapistan.github.io/portafolio-Liliana-Pistan/)
+- **Sitio en vivo:** [lilianapistan.github.io/portafolio-Liliana-Pistan](https://lilianapistan.github.io/portfolio-Liliana-Pistan/)
 - **LinkedIn:** [linkedin.com/in/liliana-pistan89](https://www.linkedin.com/in/liliana-pistan89)
 - **GitHub:** [github.com/LilianaPistan](https://github.com/LilianaPistan)
 
