@@ -1,10 +1,10 @@
 (() => {
     'use strict';
 
-    /* ====================================================================
+    /* =========================================================================
      * CONFIGURACIÓN CENTRALIZADA
-     * =============================================================== */
-   const SITE_CONFIG = Object.freeze({
+     * ========================================================================= */
+    const SITE_CONFIG = Object.freeze({
         name: 'Liliana Pistan',
         role: 'Desarrolladora Full Stack · Enfoque Backend',
         githubUrl: 'https://github.com/LilianaPistan',
@@ -20,9 +20,9 @@
         { id: 'android-java', label: 'Android / Java' }
     ]);
 
-    /* ==========================================================
-     * PROYECTOS DESTACADOS
-     * ===================================================== */
+    /* =========================================================================
+     * PROYECTOS DESTACADOS (4 PROYECTOS ACTUALIZADOS)
+     * ========================================================================= */
     const PROJECTS = Object.freeze([
         {
             id: 'petroleo',
@@ -92,32 +92,32 @@
         {
             id: 'cuenta-corriente',
             categories: ['android-java', 'web-api'],
-            title: 'App de Cuenta Corriente (Android & PHP)',
+            title: 'App de Cuenta Corriente (Web PHP & Android)',
             status: 'Proyecto en Equipo',
-            role: 'CRUD PHP · Android · Mapa',
-            summary: 'Sistema móvil colaborativo de gestión comercial y saldos. Desarrollé el CRUD del backend en PHP, la integración del mapa y el módulo Android en Java para administración de clientes y catálogo de productos conectado a la API REST.',
-            stack: ['PHP (CRUD)', 'Java', 'Android Studio', 'Retrofit', 'Gson', 'OkHttp', 'Mapas', 'MySQL'],
-            diagramNodes: ['Android (Java/Mapa)', 'API CRUD en PHP', 'MySQL'],
+            role: 'PHP · Android · Geocodificación',
+            summary: 'Sistema web y móvil colaborativo para gestión comercial y entregas a prueba desplegado en Railway. Desarrollé los módulos de gestión de clientas, catálogo de prendas y geocodificación en PHP/JS, y su contraparte en la app Android (Java) conectada a la API REST.',
+            stack: ['PHP (API REST)', 'Java', 'Android Studio', 'JavaScript', 'Geocodificación', 'MySQL', 'Railway'],
+            diagramNodes: ['Web & Android (Java)', 'API REST en PHP', 'MySQL (Railway)'],
             endpoints: [
-                { method: 'GET', path: '/api/clientes' },
-                { method: 'POST', path: '/api/cuentas/movimientos' },
-                { method: 'GET', path: '/api/catalogo' }
+                { method: 'GET', path: '/api/estado.php' },
+                { method: 'POST', path: '/api/clientes.php' },
+                { method: 'GET', path: '/api/catalogo.php' }
             ],
             githubUrl: 'https://github.com/LilianaPistan/app_cuenta_corriente_android',
             externalDemoUrl: '',
             architecture: {
                 backend: [
-                    'Desarrollo del CRUD en PHP para exponer operaciones de creación, consulta, actualización y baja consumidas por la app móvil.',
-                    'Consumo de servicios REST desde Android en Java utilizando Retrofit, Gson y OkHttp con modelos tipados.',
-                    'Integración de funcionalidad de mapa y módulos de gestión de clientes y catálogo de productos.'
+                    'Desarrollo en PHP del CRUD de clientas y catálogo de prendas expuesto mediante la API REST compartida entre la web y Android.',
+                    'Implementación de geocodificación de direcciones en el módulo de clientas dentro de la versión web (TP N.º 1).',
+                    'Consumo de la API REST desde Android en Java para alta, listado y administración de clientas y catálogo de prendas.'
                 ],
                 database: [
-                    'Persistencia relacional de clientes, catálogo de productos y movimientos de cuenta corriente.',
-                    'Consultas preparadas desde PHP para mantener consistencia en los saldos y evitar inyección SQL.'
+                    'Persistencia relacional en MySQL desplegada en Railway compartida por el frontend web y la aplicación móvil.',
+                    'Consultas preparadas desde PHP para mantener la integridad de los registros de clientas y prendas.'
                 ],
                 security: [
-                    'Encapsulamiento de modelos POO y validación de datos tanto en los endpoints PHP como en el cliente Android.',
-                    'Manejo controlado de errores de red, timeouts y respuestas de la API.'
+                    'Validación de datos en los módulos de clientas y catálogo tanto en el cliente Android como en los endpoints PHP.',
+                    'Consumo autenticado de la API compartida con manejo controlado de errores de red y respuestas HTTP.'
                 ]
             }
         },
@@ -154,9 +154,9 @@
         }
     ]);
 
-    /* ==================================================
-     * UTILIDADES DOM SEGURAS
-     * ============================================= */
+    /* =========================================================
+     * UTILIDADES DOM SEGURAS (CERO innerHTML)
+     * ========================================================= */
     function el(tag, className, textContent) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -253,9 +253,9 @@
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     }
 
-    /* ===================================
+    /* =========================================================
      * MÓDULO 1: ThemeModule (FUCSIA / VERDE + MENÚ MÓVIL)
-     * ============================= */
+     * ========================================================= */
     const ThemeModule = (() => {
         const VALID_THEMES = new Set(['fuchsia', 'green']);
         const STORAGE_KEY = 'liliana_portfolio_theme';
@@ -329,9 +329,9 @@
         return { init };
     })();
 
-    /* ===================================
+    /* =========================================================
      * MÓDULO 2: RevealModule (SCROLL-REVEAL SEGURO)
-     * ======================= */
+     * ========================================================= */
     const RevealModule = (() => {
         function init() {
             const targets = document.querySelectorAll('[data-reveal]');
@@ -364,9 +364,9 @@
         return { init };
     })();
 
-    /* ===========================
+    /* =========================================================
      * MÓDULO 3: DemoModalModule (DEMO INTERACTIVA + ARQUITECTURA)
-     * ======================= */
+     * ========================================================= */
     const DemoModalModule = (() => {
         const modal = document.getElementById('project-modal');
         const closeBtn = document.getElementById('modal-close-btn');
@@ -393,9 +393,14 @@
                 { id: 3, nombre: 'Carla Ruiz', rol: 'Android & API Dev', techs: ['Java', 'API REST'] }
             ],
             clientes: [
-                { id: 501, nombre: 'Ferretería Austral SRL', saldo: 45000 },
-                { id: 502, nombre: 'Servicios Patagónicos', saldo: 12800 },
-                { id: 503, nombre: 'Logística Sur', saldo: 0 }
+                { id: 501, nombre: 'Sofía Álvarez', direccion: 'Av. San Martín 450', lat: -46.5419, lng: -68.9359 },
+                { id: 502, nombre: 'Laura Méndez', direccion: 'Belgrano 210', lat: -46.5432, lng: -68.9314 },
+                { id: 503, nombre: 'Romina Paz', direccion: 'Rivadavia 890', lat: -46.5395, lng: -68.9401 }
+            ],
+            catalogo: [
+                { id: 201, prenda: 'Campera de Jean', talle: 'M', precio: 48000, stock: 4 },
+                { id: 202, prenda: 'Remera Algodón Básica', talle: 'S', precio: 18500, stock: 9 },
+                { id: 203, prenda: 'Pantalón Cargo', talle: '40', precio: 39000, stock: 3 }
             ],
             recibos: [
                 { id: 901, empleado: 'Carlos Gómez', periodo: 'Noviembre 2026', concepto: 'Sueldo Mensual', monto: 1180000, firmado: false },
@@ -597,94 +602,195 @@
         }
 
         function renderDemoAndroid() {
-            let selectedClientId = state.clientes[0].id;
+            let activeView = 'clientes';
+            let selectedId = state.clientes[0].id;
 
             function draw() {
                 clearNode(uiPanel);
-                uiPanel.appendChild(el('p', 'demo-lead', 'Seleccioná un cliente y registrá un cargo o abono para recalcular el saldo vía POST /api/cuentas/movimientos.'));
+                uiPanel.appendChild(el('p', 'demo-lead', 'Alterná entre Clientas (con geocodificación) y Catálogo de Prendas para simular GET y POST contra la API REST en PHP.'));
 
                 const phone = el('div', 'demo-phone');
                 const topBar = el('div', 'demo-phone-bar');
                 topBar.appendChild(el('span', 'text-accent', 'CuentaCorrienteApp'));
-                topBar.appendChild(el('span', 'demo-sim-note', 'Java · PHP CRUD'));
+                topBar.appendChild(el('span', 'demo-sim-note', 'Java · PHP API'));
                 phone.appendChild(topBar);
 
-                const list = el('div', 'demo-list');
-                state.clientes.forEach((cli) => {
-                    const isSel = cli.id === selectedClientId;
-                    const row = el('button', isSel ? 'demo-phone-row is-selected' : 'demo-phone-row');
-                    row.type = 'button';
-                    row.appendChild(el('span', '', cli.nombre));
-                    row.appendChild(el('span', 'demo-phone-amount', `$${cli.saldo.toLocaleString('es-AR')}`));
-                    row.addEventListener('click', () => {
-                        selectedClientId = cli.id;
-                        writeConsole('200 OK · GET /api/clientes/' + cli.id, { cliente: cli });
+                const tabs = el('div', 'demo-filter-row');
+                [
+                    { id: 'clientes', label: 'Clientas' },
+                    { id: 'catalogo', label: 'Catálogo' }
+                ].forEach((tab) => {
+                    const isActive = tab.id === activeView;
+                    const btn = el('button', isActive ? 'demo-chip-btn is-active' : 'demo-chip-btn', tab.label);
+                    btn.type = 'button';
+                    btn.addEventListener('click', () => {
+                        activeView = tab.id;
+                        if (activeView === 'clientes') {
+                            selectedId = state.clientes[0].id;
+                            writeConsole('200 OK · GET /api/clientes.php', {
+                                endpoint: '/api/clientes.php',
+                                total: state.clientes.length,
+                                data: state.clientes
+                            });
+                        } else {
+                            selectedId = state.catalogo[0].id;
+                            writeConsole('200 OK · GET /api/catalogo.php', {
+                                endpoint: '/api/catalogo.php',
+                                total: state.catalogo.length,
+                                data: state.catalogo
+                            });
+                        }
                         draw();
                     });
-                    list.appendChild(row);
+                    tabs.appendChild(btn);
                 });
-                phone.appendChild(list);
+                phone.appendChild(tabs);
 
-                const form = el('form', 'demo-phone-form');
-                const inputsRow = el('div', 'demo-phone-inputs');
+                const list = el('div', 'demo-list');
 
-                const select = el('select', 'demo-select');
-                const optAbono = el('option', '', 'Abono / Pago (-)');
-                optAbono.value = 'abono';
-                const optCargo = el('option', '', 'Cargo (+)');
-                optCargo.value = 'cargo';
-                select.appendChild(optAbono);
-                select.appendChild(optCargo);
-
-                const montoInput = el('input', 'demo-number-input');
-                montoInput.type = 'number';
-                montoInput.min = '100';
-                montoInput.step = '100';
-                montoInput.value = '5000';
-                montoInput.setAttribute('aria-label', 'Monto en pesos');
-
-                inputsRow.appendChild(select);
-                inputsRow.appendChild(montoInput);
-                form.appendChild(inputsRow);
-
-                const submit = el('button', 'demo-submit-btn', 'Registrar movimiento');
-                submit.type = 'submit';
-                form.appendChild(submit);
-
-                form.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const monto = Number(montoInput.value);
-                    if (!Number.isFinite(monto) || monto <= 0) return;
-
-                    const cli = state.clientes.find((c) => c.id === selectedClientId);
-                    if (!cli) return;
-
-                    const tipo = select.value;
-                    cli.saldo = tipo === 'abono' ? Math.max(0, cli.saldo - monto) : cli.saldo + monto;
-
-                    writeConsole('201 Created · POST /api/cuentas/movimientos', {
-                        status: 201,
-                        endpoint: '/api/cuentas/movimientos',
-                        payload: {
-                            cliente_id: cli.id,
-                            cliente: cli.nombre,
-                            tipo,
-                            monto_ars: monto,
-                            nuevo_saldo_ars: cli.saldo,
-                            timestamp: new Date().toISOString()
-                        }
+                if (activeView === 'clientes') {
+                    state.clientes.forEach((cli) => {
+                        const isSel = cli.id === selectedId;
+                        const row = el('button', isSel ? 'demo-phone-row is-selected' : 'demo-phone-row');
+                        row.type = 'button';
+                        row.appendChild(el('span', '', cli.nombre));
+                        row.appendChild(el('span', 'demo-sim-note', cli.direccion));
+                        row.addEventListener('click', () => {
+                            selectedId = cli.id;
+                            writeConsole('200 OK · GET /api/clientes.php?id=' + cli.id, {
+                                cliente: cli,
+                                geocodificacion: { lat: cli.lat, lng: cli.lng }
+                            });
+                            draw();
+                        });
+                        list.appendChild(row);
                     });
-                    draw();
-                });
+                    phone.appendChild(list);
 
-                phone.appendChild(form);
+                    const form = el('form', 'demo-phone-form');
+                    const inputsRow = el('div', 'demo-phone-inputs');
+
+                    const nameInput = el('input', 'demo-input');
+                    nameInput.type = 'text';
+                    nameInput.placeholder = 'Nombre de clienta';
+                    nameInput.maxLength = 50;
+                    nameInput.required = true;
+
+                    const dirInput = el('input', 'demo-input');
+                    dirInput.type = 'text';
+                    dirInput.placeholder = 'Dirección (ej. Mitre 320)';
+                    dirInput.maxLength = 60;
+                    dirInput.required = true;
+
+                    inputsRow.appendChild(nameInput);
+                    inputsRow.appendChild(dirInput);
+                    form.appendChild(inputsRow);
+
+                    const submit = el('button', 'demo-submit-btn', 'Alta Clienta + Geocodificar');
+                    submit.type = 'submit';
+                    form.appendChild(submit);
+
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const nombre = nameInput.value.trim().replace(/[<>]/g, '');
+                        const direccion = dirInput.value.trim().replace(/[<>]/g, '');
+                        if (nombre.length < 2 || direccion.length < 3) return;
+
+                        const nueva = {
+                            id: Math.floor(504 + Math.random() * 400),
+                            nombre,
+                            direccion,
+                            lat: Number((-46.54 + (Math.random() - 0.5) * 0.02).toFixed(4)),
+                            lng: Number((-68.93 + (Math.random() - 0.5) * 0.02).toFixed(4))
+                        };
+                        state.clientes.unshift(nueva);
+                        selectedId = nueva.id;
+
+                        writeConsole('201 Created · POST /api/clientes.php', {
+                            status: 201,
+                            message: 'Clienta registrada y dirección geocodificada',
+                            data: nueva
+                        });
+                        draw();
+                    });
+
+                    phone.appendChild(form);
+                } else {
+                    state.catalogo.forEach((item) => {
+                        const isSel = item.id === selectedId;
+                        const row = el('button', isSel ? 'demo-phone-row is-selected' : 'demo-phone-row');
+                        row.type = 'button';
+                        row.appendChild(el('span', '', `${item.prenda} (${item.talle})`));
+                        row.appendChild(el('span', 'demo-phone-amount', `$${item.precio.toLocaleString('es-AR')}`));
+                        row.addEventListener('click', () => {
+                            selectedId = item.id;
+                            writeConsole('200 OK · GET /api/catalogo.php?id=' + item.id, {
+                                prenda: item
+                            });
+                            draw();
+                        });
+                        list.appendChild(row);
+                    });
+                    phone.appendChild(list);
+
+                    const form = el('form', 'demo-phone-form');
+                    const inputsRow = el('div', 'demo-phone-inputs');
+
+                    const prendaInput = el('input', 'demo-input');
+                    prendaInput.type = 'text';
+                    prendaInput.placeholder = 'Prenda (ej. Buzo Oversize)';
+                    prendaInput.maxLength = 50;
+                    prendaInput.required = true;
+
+                    const precioInput = el('input', 'demo-number-input');
+                    precioInput.type = 'number';
+                    precioInput.min = '1000';
+                    precioInput.step = '500';
+                    precioInput.value = '35000';
+                    precioInput.setAttribute('aria-label', 'Precio en pesos');
+
+                    inputsRow.appendChild(prendaInput);
+                    inputsRow.appendChild(precioInput);
+                    form.appendChild(inputsRow);
+
+                    const submit = el('button', 'demo-submit-btn', 'Agregar al Catálogo');
+                    submit.type = 'submit';
+                    form.appendChild(submit);
+
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const prenda = prendaInput.value.trim().replace(/[<>]/g, '');
+                        const precio = Number(precioInput.value);
+                        if (prenda.length < 2 || !Number.isFinite(precio) || precio <= 0) return;
+
+                        const nueva = {
+                            id: Math.floor(204 + Math.random() * 200),
+                            prenda,
+                            talle: 'M',
+                            precio,
+                            stock: 5
+                        };
+                        state.catalogo.unshift(nueva);
+                        selectedId = nueva.id;
+
+                        writeConsole('201 Created · POST /api/catalogo.php', {
+                            status: 201,
+                            message: 'Prenda cargada en el catálogo',
+                            data: nueva
+                        });
+                        draw();
+                    });
+
+                    phone.appendChild(form);
+                }
+
                 uiPanel.appendChild(phone);
             }
 
-            writeConsole('200 OK · GET /api/clientes', {
-                endpoint: '/api/clientes',
+            writeConsole('200 OK · GET /api/clientes.php', {
+                endpoint: '/api/clientes.php',
                 total: state.clientes.length,
-                clientes: state.clientes
+                data: state.clientes
             });
             draw();
         }
@@ -830,9 +936,9 @@
         return { init, open };
     })();
 
-    /* ===========================
+    /* =========================================================
      * MÓDULO 4: CarouselModule (FILTROS + TECLADO + SWIPE)
-     * ============================== */
+     * ========================================================= */
     const CarouselModule = (() => {
         const filtersEl = document.getElementById('project-filters');
         const trackEl = document.getElementById('carousel-track');
@@ -1005,9 +1111,9 @@
         return { init };
     })();
 
-    /* ===========================================
+    /* =========================================================
      * MÓDULO 5: FormSecurityModule (WEB3FORMS + HONEYPOT + REGEX)
-     * ========================================= */
+     * ========================================================= */
     const FormSecurityModule = (() => {
         const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
         const NAME_REGEX = /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s'-]{2,80}$/;
@@ -1067,7 +1173,7 @@
                     return;
                 }
 
-               if (!SITE_CONFIG.web3formsAccessKey || SITE_CONFIG.web3formsAccessKey === 'PEGA_ACA_TU_ACCESS_KEY') {
+                if (!SITE_CONFIG.web3formsAccessKey || SITE_CONFIG.web3formsAccessKey === 'PEGA_ACA_TU_ACCESS_KEY') {
                     showStatus('Falta configurar tu Access Key de Web3Forms en SITE_CONFIG (app.js).', 'error');
                     return;
                 }
@@ -1118,9 +1224,9 @@
         return { init };
     })();
 
-    /* ==========================
+    /* =========================================================
      * INICIALIZACIÓN
-     * ======================== */
+     * ========================================================= */
     document.addEventListener('DOMContentLoaded', () => {
         hydrateSiteConfig();
         ThemeModule.init();
